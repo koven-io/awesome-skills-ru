@@ -1,0 +1,32 @@
+name: Предложить скилл
+description: Свой или найденный в сообществе
+title: "Скилл: "
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Ссылка на репозиторий
+      placeholder: https://github.com/автор/репозиторий
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Автор
+      description: Имя и ссылка, которые можно показать в списке
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Что делает скилл
+      description: Одно-два предложения
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: Как вы им пользуетесь
+      description: На какой задаче применяли и что получилось
+    validations:
+      required: true
