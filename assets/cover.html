@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Source of the cover images. ?theme=dark switches the palette; the window size sets the format:
+     1280x480 for README, 1280x640 for the GitHub social preview. -->
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=block" rel="stylesheet">
+<style>
+  :root { --bg: #F5F0E7; --ink: #191918; --red: #F2412E; --dim: .2 }
+  .dark { --bg: #191918; --ink: #F5F0E7; --red: #FF5A45; --dim: .26 }
+  * { margin: 0; box-sizing: border-box }
+  body { width: 100vw; height: 100vh; overflow: hidden; background: var(--bg); color: var(--ink); font-family: Onest, sans-serif; position: relative }
+  .text { position: absolute; left: 56px; top: 50%; transform: translateY(-50%) }
+  h1 { font-size: 80px; line-height: 1; font-weight: 700; letter-spacing: -.03em }
+  p { margin-top: 30px; font-size: 27px; line-height: 1.35 }
+  svg { position: absolute; right: 40px; top: 50%; transform: translateY(-50%) }
+  text { font: 500 44px Onest, sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; opacity: var(--dim) }
+  text.on { opacity: 1; font-weight: 700 }
+  path { fill: none; stroke: var(--red); stroke-width: 5.5; stroke-linecap: round }
+</style>
+<div class="text">
+  <h1>Скиллы<br>редакторов<br>на агентах</h1>
+  <p>Отобраны вручную</p>
+</div>
+<svg width="600" height="420" viewBox="0 0 600 420"></svg>
+<script>
+  if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.className = 'dark'
+  const rows = ['«/;#—{?', '>¶,*}:…', '!]§.»=&', '(—@/„>;', '#?{…,)«']
+  const chosen = { '1,1': -8, '2,4': 6, '3,3': -4, '0,5': 9 }  // row,column: tilt of the pencil loop
+  const svg = document.querySelector('svg')
+  let out = ''
+  rows.forEach((row, r) => [...row].forEach((sign, c) => {
+    const x = 42 + c * 86, y = 42 + r * 84, tilt = chosen[`${r},${c}`]
+    out += `<text x="${x}" y="${y}" class="${tilt === undefined ? '' : 'on'}">${sign.replace('&', '&amp;').replace('<', '&lt;')}</text>`
+    if (tilt !== undefined) out += `<path transform="translate(${x} ${y}) rotate(${tilt})" d="M14 -37 C-18 -43 -42 -22 -40 4 C-38 30 -12 40 10 36 C34 31 44 8 38 -12 C32 -32 6 -42 -20 -31"/>`
+  }))
+  svg.innerHTML = out
+</script>

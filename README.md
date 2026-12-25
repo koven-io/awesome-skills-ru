@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cover-dark.png">
+  <img src="assets/cover-light.png" alt="Скиллы редакторов на агентах. Отобраны вручную" width="1280">
+</picture>
+
 # Скиллы редакторов на агентах
 
 Отобранные вручную скиллы для Claude Code, Codex и других ИИ-агентов: для текстов, презентаций, баз знаний и самой работы с агентом. Почти все рассчитаны на русский язык.
